@@ -10,74 +10,38 @@
     rclone_bucket: "s3:{{ bucket_path }}"
 
   tasks:
-    # image_os is a job var an untrusted Zuul change can redefine via
-    # speculative .zuul.yaml, and it names the DIB OS element and every
-    # published path. Guard it before anything is derived from it, mirroring
-    # the kubernetes_version guard in playbooks/validate.yml.
-    - name: Validate the image OS build input
-      ansible.builtin.assert:
-        that:
-          - image_os | default('ubuntu') in ['ubuntu', 'debian']
-        fail_msg: >-
-          Refusing to build: image_os must be ubuntu or debian
-          (image_os={{ image_os | default('ubuntu') }}).
+    - name: Resolve the image and the build inputs
+      ansible.builtin.include_tasks: tasks/resolve-image.yml
 
-    - name: Resolve the override file and the image OS for this build
-      ansible.builtin.set_fact:
-        override_file: "overrides/{{ kubernetes_version | default('v1.35') }}.json"
-        image_os: "{{ image_os | default('ubuntu') }}"
-
-    - name: Load the override file
-      ansible.builtin.set_fact:
-        override_data: "{{ lookup('file', playbook_dir ~ '/../' ~ override_file) | from_json }}"
-
-    # The base of a series is part of its override file: <os>_release is the
-    # codename DIB builds on (noble, resolute, trixie) and <os>_version the
-    # prefix in the image name (2404, 2604, 13). Both are required so a series
-    # can never silently fall back to another base; a series without them has
-    # no image of that OS.
-    - name: Check that the override file names a base for the image OS
+    # <os>_release is the codename DIB builds on (noble, resolute, trixie).
+    - name: Check that the override file names a release for the image OS
       ansible.builtin.assert:
         that:
           - (image_os ~ '_release') in override_data
-          - (image_os ~ '_version') in override_data
         fail_msg: >-
-          Refusing to build: {{ override_file }} has no
-          {{ image_os }}_release/{{ image_os }}_version, so the
-          {{ kubernetes_version | default('v1.35') }} series has no
-          {{ image_os }} image.
+          Refusing to build: {{ override_file }} has no {{ image_os }}_release.
 
     # last-X is kept as the Ubuntu alias of last-ubuntu-X; Debian images only
     # get last-debian-X. The first entry is the one the others are backfilled
     # from.
-    - name: Derive the image name components from the override file
+    - name: Derive the DIB release and the pointer files from the override file
       ansible.builtin.set_fact:
         os_release: "{{ override_data[image_os ~ '_release'] }}"
         os_version: "{{ override_data[image_os ~ '_version'] }}"
-        image_dir: "{{ name_prefix }}-{{ override_data.kubernetes_series }}"
-        image_basename: "{{ name_prefix }}-{{ override_data.kubernetes_semver }}"
-        series_basename: "{{ name_prefix }}-{{ override_data.kubernetes_series }}"
         last_files: "{{ (['last-' ~ series] if image_os == 'ubuntu' else []) + ['last-' ~ image_os ~ '-' ~ series] }}"
       vars:
-        name_prefix: "{{ image_os }}-{{ override_data[image_os ~ '_version'] }}-kube"
         series: "{{ override_data.kubernetes_series | regex_replace('^v', '') }}"
 
-    - name: Validate the derived image name components
+    - name: Validate the derived release and pointer files
       ansible.builtin.assert:
         that:
           - os_release is match('^[a-z]+$')
           - os_version is match('^[0-9]+$')
-          - image_dir is match('^[A-Za-z0-9._-]+$')
-          - image_basename is match('^[A-Za-z0-9._-]+$')
-          - series_basename is match('^[A-Za-z0-9._-]+$')
           - last_files | reject('match', '^[A-Za-z0-9._-]+$') | list | length == 0
         fail_msg: >-
-          Refusing to build: image name components derived from the override file
-          contain unexpected characters
-          (os_release={{ os_release }}, os_version={{ os_version }},
-          image_dir={{ image_dir }}, image_basename={{ image_basename }},
-          series_basename={{ series_basename }},
-          last_files={{ last_files | join(',') }}).
+          Refusing to build: values derived from the override file contain
+          unexpected characters (os_release={{ os_release }},
+          os_version={{ os_version }}, last_files={{ last_files | join(',') }}).
 
     # Every publish run produces two images from one build:
     #
