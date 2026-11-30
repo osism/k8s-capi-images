@@ -273,6 +273,10 @@ resolver. DIB copies the build host's ``/etc/resolv.conf`` (127.0.0.53) into
 the image and keeps it unless it is a symlink. Without a resolver behind that
 address the node boots without DNS and containerd cannot resolve any registry.
 
+``finalise.d/997-debian-nf-conntrack`` loads ``nf_conntrack`` at boot through
+``/etc/modules-load.d``. Nothing else loads it on Debian 13, so kube-proxy fails
+on the missing ``net.netfilter.nf_conntrack_max`` sysctl and crash-loops.
+
 Archive signature check
 -----------------------
 

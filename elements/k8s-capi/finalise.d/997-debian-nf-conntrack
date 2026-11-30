@@ -1,0 +1,17 @@
+#!/bin/bash
+# Runs in the chroot at the end of DIB's finalise phase.
+#
+# kube-proxy in iptables mode raises net.netfilter.nf_conntrack_max at start and
+# exits if the sysctl is missing. On the Debian 13 image nothing loads the
+# nf_conntrack module at boot (on Ubuntu something else pulls it in), so
+# kube-proxy crash-loops and the nodes never get a service network.
+# Load the module at boot via systemd-modules-load.
+
+if [ "${DIB_DEBUG_TRACE:-0}" -gt 0 ]; then
+    set -x
+fi
+set -euo pipefail
+
+if [ "${DISTRO_NAME:-}" = debian ]; then
+    echo nf_conntrack > /etc/modules-load.d/k8s-conntrack.conf
+fi
