@@ -44,10 +44,10 @@
     - name: Validate the build input that flows into the override file path
       ansible.builtin.assert:
         that:
-          - kubernetes_version | default('v1.33') is match('^[A-Za-z0-9._-]*$')
+          - kubernetes_version | default('v1.35') is match('^[A-Za-z0-9._-]*$')
         fail_msg: >-
           Refusing to generate the SBOM: kubernetes_version must contain only
-          [A-Za-z0-9._-] (kubernetes_version={{ kubernetes_version | default('v1.33') }}).
+          [A-Za-z0-9._-] (kubernetes_version={{ kubernetes_version | default('v1.35') }}).
 
     # image_os is a job var as well, and it names every object this play
     # removes and uploads, so it is guarded the same way.
@@ -61,7 +61,7 @@
 
     - name: Resolve the override file and the image OS for this build
       ansible.builtin.set_fact:
-        override_file: "overrides/{{ kubernetes_version | default('v1.33') }}.json"
+        override_file: "overrides/{{ kubernetes_version | default('v1.35') }}.json"
         image_os: "{{ image_os | default('ubuntu') }}"
 
     - name: Load the override file
@@ -75,7 +75,7 @@
         fail_msg: >-
           Refusing to generate the SBOM: {{ override_file }} has no
           {{ image_os }}_version, so the
-          {{ kubernetes_version | default('v1.33') }} series has no
+          {{ kubernetes_version | default('v1.35') }} series has no
           {{ image_os }} image.
 
     # Same derivation as playbooks/build.yml; facts do not carry over between

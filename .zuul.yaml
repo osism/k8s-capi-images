@@ -32,10 +32,6 @@
 # leave an image next to the CHECKSUM or the SBOM of another build. Every
 # publish job needs the semaphore of its series.
 - semaphore:
-    name: semaphore-k8s-capi-images-publish-v1.34
-    max: 1
-
-- semaphore:
     name: semaphore-k8s-capi-images-publish-v1.35
     max: 1
 
@@ -102,20 +98,6 @@
 # only keeps the versioned image (<os>-XXXX-kube-vX.YY.Z.qcow2) and the
 # last-X pointers create-once.
 - job:
-    name: k8s-capi-images-build-v1.34
-    parent: abstract-k8s-capi-images-build
-    vars:
-      kubernetes_version: v1.34
-    files: &files_v1_34
-      - ^overrides/v1\.34\.json$
-      - ^elements/k8s-capi/.*
-      - ^playbooks/.*
-      - ^scripts/render-goss-vars\.py$
-      - ^requirements\.txt$
-      - ^scripts/build-sbom\.py$
-      - ^\.zuul\.yaml$
-
-- job:
     name: k8s-capi-images-build-v1.35
     parent: abstract-k8s-capi-images-build
     vars:
@@ -175,19 +157,6 @@
       - ^requirements\.txt$
       - ^scripts/build-sbom\.py$
       - ^\.zuul\.yaml$
-
-- job:
-    name: k8s-capi-images-publish-v1.34
-    parent: abstract-k8s-capi-images-publish
-    semaphores:
-      - name: semaphore-k8s-capi-images-publish-v1.34
-    vars:
-      kubernetes_version: v1.34
-    files: *files_v1_34
-    secrets:
-      - name: secret
-        secret: SECRET_K8S_CAPI_IMAGES
-        pass-to-parent: true
 
 - job:
     name: k8s-capi-images-publish-v1.35
@@ -250,22 +219,18 @@
         - flake8
         - yamllint
         - k8s-capi-images-unit-tests
-        - k8s-capi-images-build-v1.34
         - k8s-capi-images-build-v1.35
         - k8s-capi-images-build-v1.36
         - k8s-capi-images-build-v1.37
         - k8s-capi-images-build-v1.37-debian
     periodic-daily:
       jobs:
-        - k8s-capi-images-publish-v1.34
         - k8s-capi-images-publish-v1.35
         - k8s-capi-images-publish-v1.36
         - k8s-capi-images-publish-v1.37
         - k8s-capi-images-publish-v1.37-debian
     post:
       jobs:
-        - k8s-capi-images-publish-v1.34:
-            branches: main
         - k8s-capi-images-publish-v1.35:
             branches: main
         - k8s-capi-images-publish-v1.36:

@@ -24,7 +24,7 @@
 
     - name: Resolve the override file and the image OS for this build
       ansible.builtin.set_fact:
-        override_file: "overrides/{{ kubernetes_version | default('v1.33') }}.json"
+        override_file: "overrides/{{ kubernetes_version | default('v1.35') }}.json"
         image_os: "{{ image_os | default('ubuntu') }}"
 
     - name: Load the override file
@@ -44,7 +44,7 @@
         fail_msg: >-
           Refusing to build: {{ override_file }} has no
           {{ image_os }}_release/{{ image_os }}_version, so the
-          {{ kubernetes_version | default('v1.33') }} series has no
+          {{ kubernetes_version | default('v1.35') }} series has no
           {{ image_os }} image.
 
     # last-X is kept as the Ubuntu alias of last-ubuntu-X; Debian images only
