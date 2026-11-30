@@ -9,7 +9,7 @@
 #
 # VERSION is the basename of an overrides/<VERSION>.json file and OS is ubuntu
 # (default) or debian, e.g.:
-#   ./build-local.sh v1.33
+#   ./build-local.sh v1.35
 #   ./build-local.sh v1.36
 #   ./build-local.sh v1.37 debian
 #
@@ -26,7 +26,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-VERSION="${1:-v1.33}"
+VERSION="${1:-v1.35}"
 case "${VERSION}" in
     */*|*..*)
         echo "ERROR: invalid VERSION '${VERSION}'; it must be an overrides/ basename" >&2
