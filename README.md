@@ -81,11 +81,14 @@ point at the `ubuntu-2604-kube-v1.37` images.
 
 This section contains images for Kubernetes versions that have reached End of Life (EOL).
 These images are no longer updated but remain available for download. Only the final
-patch version of each EOL series is kept. All archived images were built with the
-previous Packer based pipeline, before the migration to diskimage-builder.
+patch version of each EOL series is kept. The images up to v1.33 were built with the
+previous Packer based pipeline, before the migration to diskimage-builder. The v1.34
+image was built with diskimage-builder.
 
 | Series | Version  | Image URL                                                                                                                                                     | CHECKSUM URL                                                                                                                                                                    |
 |--------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| v1.34  |          |                                                                                                                                                               |                                                                                                                                                                                 |
+|        | v1.34.13 | [ubuntu-2404-kube-v1.34.13.qcow2](https://nbg1.your-objectstorage.com/osism/openstack-k8s-capi-images/ubuntu-2404-kube-v1.34/ubuntu-2404-kube-v1.34.13.qcow2) | [ubuntu-2404-kube-v1.34.13.qcow2.CHECKSUM](https://nbg1.your-objectstorage.com/osism/openstack-k8s-capi-images/ubuntu-2404-kube-v1.34/ubuntu-2404-kube-v1.34.13.qcow2.CHECKSUM) |
 | v1.33  |          |                                                                                                                                                               |                                                                                                                                                                                 |
 |        | v1.33.11 | [ubuntu-2404-kube-v1.33.11.qcow2](https://nbg1.your-objectstorage.com/osism/openstack-k8s-capi-images/ubuntu-2404-kube-v1.33/ubuntu-2404-kube-v1.33.11.qcow2) | [ubuntu-2404-kube-v1.33.11.qcow2.CHECKSUM](https://nbg1.your-objectstorage.com/osism/openstack-k8s-capi-images/ubuntu-2404-kube-v1.33/ubuntu-2404-kube-v1.33.11.qcow2.CHECKSUM) |
 | v1.32  |          |                                                                                                                                                               |                                                                                                                                                                                 |

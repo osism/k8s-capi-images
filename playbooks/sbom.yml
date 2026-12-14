@@ -38,68 +38,8 @@
     versioned_image_key: "{{ image_dir }}/{{ image_basename }}.qcow2"
 
   tasks:
-    # kubernetes_version is a job var an untrusted Zuul change can redefine via
-    # speculative .zuul.yaml, and it flows into override_file. Guard it before
-    # it derives any path, as playbooks/validate.yml does.
-    - name: Validate the build input that flows into the override file path
-      ansible.builtin.assert:
-        that:
-          - kubernetes_version | default('v1.33') is match('^[A-Za-z0-9._-]*$')
-        fail_msg: >-
-          Refusing to generate the SBOM: kubernetes_version must contain only
-          [A-Za-z0-9._-] (kubernetes_version={{ kubernetes_version | default('v1.33') }}).
-
-    # image_os is a job var as well, and it names every object this play
-    # removes and uploads, so it is guarded the same way.
-    - name: Validate the image OS build input
-      ansible.builtin.assert:
-        that:
-          - image_os | default('ubuntu') in ['ubuntu', 'debian']
-        fail_msg: >-
-          Refusing to generate the SBOM: image_os must be ubuntu or debian
-          (image_os={{ image_os | default('ubuntu') }}).
-
-    - name: Resolve the override file and the image OS for this build
-      ansible.builtin.set_fact:
-        override_file: "overrides/{{ kubernetes_version | default('v1.33') }}.json"
-        image_os: "{{ image_os | default('ubuntu') }}"
-
-    - name: Load the override file
-      ansible.builtin.set_fact:
-        override_data: "{{ lookup('file', playbook_dir ~ '/../' ~ override_file) | from_json }}"
-
-    - name: Check that the override file names a base for the image OS
-      ansible.builtin.assert:
-        that:
-          - (image_os ~ '_version') in override_data
-        fail_msg: >-
-          Refusing to generate the SBOM: {{ override_file }} has no
-          {{ image_os }}_version, so the
-          {{ kubernetes_version | default('v1.33') }} series has no
-          {{ image_os }} image.
-
-    # Same derivation as playbooks/build.yml; facts do not carry over between
-    # the playbooks of a job.
-    - name: Derive the image name components from the override file
-      ansible.builtin.set_fact:
-        image_dir: "{{ name_prefix }}-{{ override_data.kubernetes_series }}"
-        image_basename: "{{ name_prefix }}-{{ override_data.kubernetes_semver }}"
-        series_basename: "{{ name_prefix }}-{{ override_data.kubernetes_series }}"
-        kubernetes_semver: "{{ override_data.kubernetes_semver }}"
-      vars:
-        name_prefix: "{{ image_os }}-{{ override_data[image_os ~ '_version'] }}-kube"
-
-    - name: Validate the derived image name components
-      ansible.builtin.assert:
-        that:
-          - image_dir is match('^[A-Za-z0-9._-]+$')
-          - image_basename is match('^[A-Za-z0-9._-]+$')
-          - series_basename is match('^[A-Za-z0-9._-]+$')
-        fail_msg: >-
-          Refusing to generate the SBOM: image name components derived from the
-          override file contain unexpected characters
-          (image_dir={{ image_dir }}, image_basename={{ image_basename }},
-          series_basename={{ series_basename }}).
+    - name: Resolve the image and the build inputs
+      ansible.builtin.include_tasks: tasks/resolve-image.yml
 
     - name: Set the image, SBOM and run-directory paths
       ansible.builtin.set_fact:

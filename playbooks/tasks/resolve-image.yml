@@ -1,0 +1,62 @@
+---
+# Shared by build.yml, sbom.yml and validate.yml (facts do not carry over
+# between the playbooks of a job): guard the build inputs, load the override
+# file of the series and derive the image names from it.
+#
+# kubernetes_version and image_os are job vars an untrusted Zuul change can
+# redefine via speculative .zuul.yaml. They flow into paths, the DIB OS element
+# and every published object key, so they are guarded before anything is
+# derived from them.
+- name: Validate the build inputs
+  ansible.builtin.assert:
+    that:
+      - kubernetes_version | default('v1.35') is match('^[A-Za-z0-9._-]*$')
+      - image_os | default('ubuntu') in ['ubuntu', 'debian']
+    fail_msg: >-
+      Refusing to continue: kubernetes_version must contain only
+      [A-Za-z0-9._-] and image_os must be ubuntu or debian
+      (kubernetes_version={{ kubernetes_version | default('v1.35') }},
+      image_os={{ image_os | default('ubuntu') }}).
+
+- name: Resolve the override file and the image OS for this build
+  ansible.builtin.set_fact:
+    override_file: "overrides/{{ kubernetes_version | default('v1.35') }}.json"
+    image_os: "{{ image_os | default('ubuntu') }}"
+
+- name: Load the override file
+  ansible.builtin.set_fact:
+    override_data: "{{ lookup('file', playbook_dir ~ '/../' ~ override_file) | from_json }}"
+
+# The base of a series is part of its override file: <os>_version is the
+# prefix in the image name (2404, 2604, 13). It is required so a series can
+# never silently fall back to another base; a series without it has no image
+# of that OS.
+- name: Check that the override file names a base for the image OS
+  ansible.builtin.assert:
+    that:
+      - (image_os ~ '_version') in override_data
+    fail_msg: >-
+      Refusing to continue: {{ override_file }} has no {{ image_os }}_version,
+      so the {{ kubernetes_version | default('v1.35') }} series has no
+      {{ image_os }} image.
+
+- name: Derive the image name components from the override file
+  ansible.builtin.set_fact:
+    image_dir: "{{ name_prefix }}-{{ override_data.kubernetes_series }}"
+    image_basename: "{{ name_prefix }}-{{ override_data.kubernetes_semver }}"
+    series_basename: "{{ name_prefix }}-{{ override_data.kubernetes_series }}"
+    kubernetes_semver: "{{ override_data.kubernetes_semver }}"
+  vars:
+    name_prefix: "{{ image_os }}-{{ override_data[image_os ~ '_version'] }}-kube"
+
+- name: Validate the derived image name components
+  ansible.builtin.assert:
+    that:
+      - image_dir is match('^[A-Za-z0-9._-]+$')
+      - image_basename is match('^[A-Za-z0-9._-]+$')
+      - series_basename is match('^[A-Za-z0-9._-]+$')
+    fail_msg: >-
+      Refusing to continue: image name components derived from the override
+      file contain unexpected characters
+      (image_dir={{ image_dir }}, image_basename={{ image_basename }},
+      series_basename={{ series_basename }}).
