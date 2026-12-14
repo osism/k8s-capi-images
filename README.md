@@ -273,6 +273,22 @@ that document lacks the kubelet package or any Go module, or lists a package of
 the unpacked image layers at the top level. Every job, check builds included, saves the SBOM in
 its logs as `sbom-<image_basename>.cdx.json`. The SBOM is not signed.
 
+### SBOM of the build tooling
+
+The repository has no releases. `sbom/` holds two SBOMs of the repository
+itself, in the formats auditors and customers ask for:
+
+- `k8s-capi-images.cdx.json`: [CycloneDX](https://cyclonedx.org/)
+- `k8s-capi-images.spdx.json`: [SPDX](https://spdx.dev/) 2.3
+
+They list the pinned image-builder commit, `requirements.txt`, the pip
+packages and Ansible collections of the build venv, and the GitHub Actions.
+The workflow `.github/workflows/sbom.yml` regenerates them when one of these
+files changes on `main`, or on demand, and opens a pull request only if the
+content differs. The CycloneDX file has no timestamp or serial number, and the
+SPDX file keeps its creation time and namespace until its packages change. The
+history of the files is the history of the dependencies.
+
 ## Determining Current Versions
 
 For each Kubernetes series and OS, a pointer file is published to the object
