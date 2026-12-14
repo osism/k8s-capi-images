@@ -1,0 +1,650 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "syft",
+          "version": "1.57.2",
+          "authors": [
+            {
+              "name": "anchore"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "af63bd4c8601b7f1",
+      "type": "file",
+      "name": "k8s-capi-images",
+      "version": "main"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:github/actions/checkout@v7?package-id=a19fe7a4f60d093f",
+      "type": "library",
+      "name": "actions/checkout",
+      "version": "v7",
+      "cpe": "cpe:2.3:a:actions\\/checkout:actions\\/checkout:v7:*:*:*:*:*:*:*",
+      "purl": "pkg:github/actions/checkout@v7",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "github-actions-usage-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "github-action"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "github-actions-use-statement"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/.github/workflows/sync-with-upstream.yml"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:github/actions/checkout@v7.0.1?package-id=4e16f36d8f997057",
+      "type": "library",
+      "name": "actions/checkout",
+      "version": "v7.0.1",
+      "cpe": "cpe:2.3:a:actions\\/checkout:actions\\/checkout:v7.0.1:*:*:*:*:*:*:*",
+      "purl": "pkg:github/actions/checkout@v7.0.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "github-actions-usage-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "github-action"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "github-actions-use-statement"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/.github/workflows/sbom.yml"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:github/actions/setup-python@v7?package-id=0ea64197028ed168",
+      "type": "library",
+      "name": "actions/setup-python",
+      "version": "v7",
+      "cpe": "cpe:2.3:a:actions\\/setup-python:actions\\/setup-python:v7:*:*:*:*:*:*:*",
+      "purl": "pkg:github/actions/setup-python@v7",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "github-actions-usage-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "github-action"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "github-actions-use-statement"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:actions\\/setup-python:actions\\/setup_python:v7:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:actions\\/setup_python:actions\\/setup-python:v7:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:actions\\/setup_python:actions\\/setup_python:v7:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:actions\\/setup:actions\\/setup-python:v7:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:actions\\/setup:actions\\/setup_python:v7:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/.github/workflows/sync-with-upstream.yml"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:github/anchore/sbom-action@v0.24.4?package-id=899f17a9efd2de56#download-syft",
+      "type": "library",
+      "name": "anchore/sbom-action/download-syft",
+      "version": "v0.24.4",
+      "cpe": "cpe:2.3:a:anchore\\/sbom-action\\/download-syft:anchore\\/sbom-action\\/download-syft:v0.24.4:*:*:*:*:*:*:*",
+      "purl": "pkg:github/anchore/sbom-action@v0.24.4#download-syft",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "github-actions-usage-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "github-action"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "github-actions-use-statement"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anchore\\/sbom-action\\/download-syft:anchore\\/sbom_action\\/download_syft:v0.24.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anchore\\/sbom_action\\/download_syft:anchore\\/sbom-action\\/download-syft:v0.24.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anchore\\/sbom_action\\/download_syft:anchore\\/sbom_action\\/download_syft:v0.24.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anchore\\/sbom-action\\/download:anchore\\/sbom-action\\/download-syft:v0.24.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anchore\\/sbom-action\\/download:anchore\\/sbom_action\\/download_syft:v0.24.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anchore\\/sbom_action\\/download:anchore\\/sbom-action\\/download-syft:v0.24.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anchore\\/sbom_action\\/download:anchore\\/sbom_action\\/download_syft:v0.24.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anchore\\/sbom:anchore\\/sbom-action\\/download-syft:v0.24.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anchore\\/sbom:anchore\\/sbom_action\\/download_syft:v0.24.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/.github/workflows/sbom.yml"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/diskimage-builder@3.44.0?package-id=989eda8660037c35",
+      "type": "library",
+      "name": "diskimage-builder",
+      "version": "3.44.0",
+      "cpe": "cpe:2.3:a:python-diskimage-builder:python-diskimage-builder:3.44.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/diskimage-builder@3.44.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "python-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "python"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "python-pip-requirements-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-diskimage-builder:python_diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_diskimage_builder:python-diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_diskimage_builder:python_diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage-builder:python-diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage-builder:python_diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage_builder:python-diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage_builder:python_diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-diskimage-builder:diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-diskimage-builder:diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_diskimage_builder:diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_diskimage_builder:diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-diskimage:python-diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-diskimage:python_diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_diskimage:python-diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_diskimage:python_diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage-builder:diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage-builder:diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage_builder:diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage_builder:diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage:python-diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage:python_diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-diskimage:diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-diskimage:diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_diskimage:diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_diskimage:diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python-diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python_diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage:diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:diskimage:diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:diskimage-builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:diskimage_builder:3.44.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/requirements.txt"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:github/osism/.github@main?package-id=34845ed19d0ce644#.github/workflows/add-to-project.yml",
+      "type": "library",
+      "name": "osism/.github/.github/workflows/add-to-project.yml",
+      "version": "main",
+      "cpe": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add-to-project.yml:osism\\/.github\\/.github\\/workflows\\/add-to-project.yml:main:*:*:*:*:*:*:*",
+      "purl": "pkg:github/osism/.github@main#.github/workflows/add-to-project.yml",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "github-action-workflow-usage-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "github-action-workflow"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "github-actions-use-statement"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add-to-project.yml:osism\\/.github\\/.github\\/workflows\\/add_to_project.yml:main:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add_to_project.yml:osism\\/.github\\/.github\\/workflows\\/add-to-project.yml:main:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add_to_project.yml:osism\\/.github\\/.github\\/workflows\\/add_to_project.yml:main:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add-to:osism\\/.github\\/.github\\/workflows\\/add-to-project.yml:main:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add-to:osism\\/.github\\/.github\\/workflows\\/add_to_project.yml:main:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add_to:osism\\/.github\\/.github\\/workflows\\/add-to-project.yml:main:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add_to:osism\\/.github\\/.github\\/workflows\\/add_to_project.yml:main:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add:osism\\/.github\\/.github\\/workflows\\/add-to-project.yml:main:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:osism\\/.github\\/.github\\/workflows\\/add:osism\\/.github\\/.github\\/workflows\\/add_to_project.yml:main:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/.github/workflows/add-to-project.yml"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:github/peter-evans/create-pull-request@v8.1.3?package-id=7152f62a596a3df7",
+      "type": "library",
+      "name": "peter-evans/create-pull-request",
+      "version": "v8.1.3",
+      "cpe": "cpe:2.3:a:peter-evans\\/create-pull-request:peter-evans\\/create-pull-request:v8.1.3:*:*:*:*:*:*:*",
+      "purl": "pkg:github/peter-evans/create-pull-request@v8.1.3",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "github-actions-usage-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "github-action"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "github-actions-use-statement"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter-evans\\/create-pull-request:peter_evans\\/create_pull_request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter_evans\\/create_pull_request:peter-evans\\/create-pull-request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter_evans\\/create_pull_request:peter_evans\\/create_pull_request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter-evans\\/create-pull:peter-evans\\/create-pull-request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter-evans\\/create-pull:peter_evans\\/create_pull_request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter_evans\\/create_pull:peter-evans\\/create-pull-request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter_evans\\/create_pull:peter_evans\\/create_pull_request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter-evans\\/create:peter-evans\\/create-pull-request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter-evans\\/create:peter_evans\\/create_pull_request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter_evans\\/create:peter-evans\\/create-pull-request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter_evans\\/create:peter_evans\\/create_pull_request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter:peter-evans\\/create-pull-request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:peter:peter_evans\\/create_pull_request:v8.1.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/.github/workflows/sbom.yml"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:github/technote-space/create-pr-action@v2?package-id=306b1e788be92767",
+      "type": "library",
+      "name": "technote-space/create-pr-action",
+      "version": "v2",
+      "cpe": "cpe:2.3:a:technote-space\\/create-pr-action:technote-space\\/create-pr-action:v2:*:*:*:*:*:*:*",
+      "purl": "pkg:github/technote-space/create-pr-action@v2",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "github-actions-usage-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "github-action"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "github-actions-use-statement"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote-space\\/create-pr-action:technote_space\\/create_pr_action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote_space\\/create_pr_action:technote-space\\/create-pr-action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote_space\\/create_pr_action:technote_space\\/create_pr_action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote-space\\/create-pr:technote-space\\/create-pr-action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote-space\\/create-pr:technote_space\\/create_pr_action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote_space\\/create_pr:technote-space\\/create-pr-action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote_space\\/create_pr:technote_space\\/create_pr_action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote-space\\/create:technote-space\\/create-pr-action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote-space\\/create:technote_space\\/create_pr_action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote_space\\/create:technote-space\\/create-pr-action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote_space\\/create:technote_space\\/create_pr_action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote:technote-space\\/create-pr-action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:technote:technote_space\\/create_pr_action:v2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/.github/workflows/sync-with-upstream.yml"
+        }
+      ]
+    },
+    {
+      "bom-ref": "14538ffcb9374d9e",
+      "type": "file",
+      "name": "/.github/workflows/add-to-project.yml",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "ff627310068bf9f150e6928b011dfbbed3ef0aaa"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "12d84019284e8b155fd23cf237f327a178b626dda4af3ceb2e2dcfe8782722a2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "f1b8a074d21f6bb5",
+      "type": "file",
+      "name": "/.github/workflows/sbom.yml",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "c30883de6aa9b1d9853a70654139f59c5978fd95"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7899066a29bb162ccc1c3ccf3c85405b321b1ce5a6173fcb80dbe94e30302cab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "b11716fdc157ab2f",
+      "type": "file",
+      "name": "/.github/workflows/sync-with-upstream.yml",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "a4413ebc4db39c6131ffb4fd9193e25844cd10eb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "27c45b457e43ef87c07419d0fd16beacdf400fe1ae0579520deae8f729747e68"
+        }
+      ]
+    },
+    {
+      "bom-ref": "26ca2b7dc025d550",
+      "type": "file",
+      "name": "/requirements.txt",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "f5f9bf889cd02bd89347c70c70434c0748d12c45"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b4ad0560f14cb549a13cfb6ca93ab25e895bca91a701f5a32039b0a4cb772922"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:generic/ansible.posix@2.2.0?download_url=https://galaxy.ansible.com",
+      "type": "library",
+      "name": "ansible.posix",
+      "version": "2.2.0",
+      "purl": "pkg:generic/ansible.posix@2.2.0?download_url=https://galaxy.ansible.com"
+    },
+    {
+      "bom-ref": "pkg:generic/community.general@12.0.0?download_url=https://galaxy.ansible.com",
+      "type": "library",
+      "name": "community.general",
+      "version": "12.0.0",
+      "purl": "pkg:generic/community.general@12.0.0?download_url=https://galaxy.ansible.com"
+    },
+    {
+      "bom-ref": "pkg:github/kubernetes-sigs/image-builder@7ffb9b7f1f26cd66891874463cc9411e3633325f",
+      "type": "library",
+      "name": "kubernetes-sigs/image-builder",
+      "version": "7ffb9b7f1f26cd66891874463cc9411e3633325f",
+      "purl": "pkg:github/kubernetes-sigs/image-builder@7ffb9b7f1f26cd66891874463cc9411e3633325f"
+    },
+    {
+      "bom-ref": "pkg:pypi/python-debian@1.1.1",
+      "type": "library",
+      "name": "python-debian",
+      "version": "1.1.1",
+      "purl": "pkg:pypi/python-debian@1.1.1"
+    }
+  ]
+}
